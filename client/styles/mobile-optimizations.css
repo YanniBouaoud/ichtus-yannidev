@@ -1,0 +1,157 @@
+/* Mobile Performance Optimizations */
+
+/* Mobile App-Style Navigation */
+@media (max-width: 768px) {
+  /* Hide scrollbar for horizontal navigation */
+  .overflow-x-auto::-webkit-scrollbar {
+    display: none;
+  }
+
+  .overflow-x-auto {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Smooth scrolling for navigation */
+  .overflow-x-auto {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* App-style navigation button active states */
+  .nav-button-active {
+    background-color: rgba(34, 197, 94, 0.1);
+    color: rgb(34, 197, 94);
+  }
+}
+
+/* Optimize touch targets for mobile */
+@media (max-width: 768px) {
+  /* Ensure minimum touch target size */
+  button, 
+  [role="button"], 
+  input, 
+  select, 
+  textarea, 
+  a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Disable hover effects on mobile */
+  .group:hover > .group-hover\:scale-110,
+  .group:hover > .group-hover\:rotate-12,
+  .hover\:scale-105:hover,
+  .hover\:scale-110:hover {
+    transform: none !important;
+  }
+
+  /* Optimize scroll performance */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Reduce animation complexity on mobile */
+  .animate-pulse,
+  .animate-bounce,
+  .animate-ping {
+    animation-duration: 2s !important;
+    animation-iteration-count: 3 !important;
+  }
+
+  /* Optimize backdrop blur for mobile performance */
+  .backdrop-blur-xl {
+    backdrop-filter: blur(8px) !important;
+  }
+
+  .backdrop-blur-sm {
+    backdrop-filter: blur(4px) !important;
+  }
+
+  /* Reduce shadow complexity */
+  .shadow-2xl {
+    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .shadow-3xl {
+    box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.15), 0 5px 15px -3px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  /* Optimize gradients for mobile */
+  .bg-gradient-to-br,
+  .bg-gradient-to-r,
+  .bg-gradient-to-tr {
+    background-attachment: scroll !important;
+  }
+
+  /* Improve font rendering on mobile */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeSpeed;
+  }
+
+  /* Reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Optimize scrolling */
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent zoom on input focus */
+  input[type="email"],
+  input[type="tel"],
+  input[type="text"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Performance optimizations for all devices */
+img {
+  content-visibility: auto;
+}
+
+/* Lazy loading enhancements */
+.lazy-load {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.lazy-load.loaded {
+  opacity: 1;
+}
+
+/* Reduce layout shift */
+.aspect-ratio-box {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+}
+
+.aspect-ratio-box::before {
+  content: "";
+  display: block;
+  padding-top: 56.25%; /* 16:9 aspect ratio */
+}
+
+.aspect-ratio-box > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
